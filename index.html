@@ -245,7 +245,7 @@ section.block{padding:clamp(80px,11vw,130px) 24px;text-align:center}
 .empty{color:var(--muted);font-size:18px;line-height:1.6}
 
 /* tech stack: shiny names drifting on partial orbits (no lines) */
-.orbit{position:relative;max-width:1100px;height:clamp(430px,54vw,600px);margin:0 auto}
+.orbit{position:relative;max-width:1100px;height:180px;margin:0 auto}
 .aitools{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px clamp(28px,5vw,64px);margin-top:clamp(30px,4vw,56px)}
 .tool{display:inline-flex;align-items:center;gap:.45em;font-size:clamp(22px,3vw,36px);font-weight:600;letter-spacing:-.035em}
 .tool img{height:1.25em;width:auto;display:block}
@@ -458,16 +458,6 @@ body.pm-lock{overflow:hidden}
     <h2 class="title">Tech Stack</h2>
     <div class="orbit" id="orbit">
       <span class="orb py">Python</span>
-      <span class="orb ts">TypeScript</span>
-      <span class="orb js">JavaScript</span>
-      <span class="orb sq">SQL</span>
-      <span class="orb rr">R</span>
-      <span class="orb jv">Java</span>
-      <span class="orb ht">HTML</span>
-    </div>
-    <div class="aitools">
-      <span class="tool"><img src="logos/claude-code.svg" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logos/claude-code.png'}else{this.remove()}">Claude Code</span>
-      <span class="tool"><img src="logos/codex.svg" alt="" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='logos/codex.png'}else{this.remove()}">Codex</span>
     </div>
   </section>
 
@@ -607,13 +597,7 @@ navLinks.forEach(a=>{ const el=document.getElementById(a.getAttribute('href').sl
   const words=[...box.querySelectorAll('.orb')];
   /* home (share of the box), arc centre + swing (deg), speed, phase */
   const P=[
-    {x:.22,y:.15,a0:200,A:26,w:.00026,ph:0.0},   // Python
-    {x:.66,y:.84,a0:25,A:26,w:.00022,ph:2.2},    // TypeScript
-    {x:.28,y:.50,a0:-150,A:28,w:.00028,ph:3.6},  // JavaScript
-    {x:.70,y:.52,a0:-30,A:30,w:.00031,ph:1.7},   // SQL
-    {x:.85,y:.14,a0:-70,A:30,w:.00024,ph:3.1},   // R
-    {x:.20,y:.85,a0:160,A:26,w:.00029,ph:4.4},   // Java
-    {x:.58,y:.17,a0:-100,A:28,w:.00027,ph:5.2}   // HTML
+    {x:.5,y:.5,a0:200,A:26,w:.00026,ph:0.0}    // Python
   ];
   words.forEach((el,i)=>{ el.style.left=(P[i].x*100)+'%'; el.style.top=(P[i].y*100)+'%'; });
   const place=(now)=>{
